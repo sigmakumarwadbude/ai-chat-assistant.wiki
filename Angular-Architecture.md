@@ -1,64 +1,40 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>Angular Architecture</span></h1><h2><span>1. Overview</span></h2><p><span>The AI Chat Assistant frontend is built using Angular 22 and TypeScript.</span></p><p><span>The application follows standalone Angular architecture with a feature-oriented folder structure.</span></p><p><span>The architecture emphasizes:</span></p><ul><li><p><span>Component reusability.</span></p></li><li><p><span>Separation of concerns.</span></p></li><li><p><span>Signals-based state management.</span></p></li><li><p><span>Reactive programming with RxJS.</span></p></li><li><p><span>Maintainable and testable services.</span></p></li><li><p><span>Lazy loading where appropriate.</span></p></li></ul><p><span>Angular Material is intentionally excluded. Tailwind CSS 4 is used for styling.</span></p><h2><span>2. Architectural Approach</span></h2><p><span>The application uses a feature-oriented architecture.</span></p><pre><code><span>src/
-└── app/
-    ├── core/
-    │   ├── models/
-    │   ├── services/
-    │   └── config/
-    │
-    ├── features/
-    │   └── chat/
-    │       ├── components/
-    │       │   ├── chat-sidebar/
-    │       │   ├── chat-window/
-    │       │   ├── chat-message/
-    │       │   ├── chat-input/
-    │       │   └── typing-indicator/
-    │       │
-    │       ├── pages/
-    │       ├── services/
-    │       └── models/
-    │
-    ├── shared/
-    │   ├── components/
-    │   ├── directives/
-    │   └── pipes/
-    │
-    ├── app.config.ts
-    └── app.routes.ts</span></code></pre><h2><span>3. Core Layer</span></h2><p><span>The Core layer contains application-wide functionality.</span></p><h3><span>Models</span></h3><p><span>Contains shared interfaces and types.</span></p><p><span>Examples:</span></p><ul><li><p><span>ChatMessage</span></p></li><li><p><span>Conversation</span></p></li><li><p><span>Application configuration types</span></p></li></ul><h3><span>Services</span></h3><p><span>Contains services shared across multiple features.</span></p><p><span>Examples:</span></p><ul><li><p><span>Application-level configuration.</span></p></li><li><p><span>Shared utilities.</span></p></li><li><p><span>Cross-feature functionality.</span></p></li></ul><h3><span>Config</span></h3><p><span>Contains application-level configuration and constants.</span></p><h2><span>4. Feature Layer</span></h2><p><span>The Features layer organizes functionality by business capability.</span></p><h3><span>Chat Feature</span></h3><p><span>The Chat feature contains the primary conversational experience.</span></p><h4><span>Chat Sidebar</span></h4><p><span>Responsibilities:</span></p><ul><li><p><span>Display conversations.</span></p></li><li><p><span>Support conversation selection.</span></p></li><li><p><span>Provide conversation navigation.</span></p></li></ul><h4><span>Chat Window</span></h4><p><span>Responsibilities:</span></p><ul><li><p><span>Display the active conversation.</span></p></li><li><p><span>Render the message list.</span></p></li><li><p><span>Maintain the conversation presentation.</span></p></li></ul><h4><span>Chat Message</span></h4><p><span>Responsibilities:</span></p><ul><li><p><span>Render individual user messages.</span></p></li><li><p><span>Render assistant responses.</span></p></li><li><p><span>Support different message presentation states.</span></p></li></ul><h4><span>Chat Input</span></h4><p><span>Responsibilities:</span></p><ul><li><p><span>Capture user prompts.</span></p></li><li><p><span>Handle message submission.</span></p></li><li><p><span>Support keyboard interactions.</span></p></li><li><p><span>Handle disabled and loading states.</span></p></li></ul><h4><span>Typing Indicator</span></h4><p><span>Responsibilities:</span></p><ul><li><p><span>Communicate assistant response activity.</span></p></li><li><p><span>Display the loading or generation state.</span></p></li></ul><h2><span>5. Shared Layer</span></h2><p><span>The Shared layer contains reusable UI and utility building blocks.</span></p><p><span>It includes:</span></p><ul><li><p><span>Reusable components.</span></p></li><li><p><span>Custom directives.</span></p></li><li><p><span>Custom pipes.</span></p></li></ul><p><span>Shared functionality should not depend on individual feature implementations.</span></p><h2><span>6. Standalone Components</span></h2><p><span>The application uses Angular standalone architecture.</span></p><p><span>Standalone components manage their own dependencies through component imports.</span></p><p><span>Benefits:</span></p><ul><li><p><span>No requirement for NgModules.</span></p></li><li><p><span>Explicit dependency declarations.</span></p></li><li><p><span>Better feature isolation.</span></p></li><li><p><span>Simplified lazy loading.</span></p></li><li><p><span>Easier component testing.</span></p></li></ul><h2><span>7. State Management – Angular Signals</span></h2><p><span>Angular Signals are the primary approach for synchronous application state.</span></p><p><span>Common reactive primitives:</span></p>
-API | Purpose
--- | --
-signal() | Create writable reactive state
-computed() | Derive state from other signals
-effect() | Synchronize reactive side effects
-input() | Declare signal-based component inputs
-output() | Declare component outputs
-model() | Create a writable model input
-
-<p><span>Prefer explicit component contracts over unnecessary shared state.</span></p><h2><span>12. Development Conventions</span></h2><ol start="1"><li><p><span>Use standalone components.</span></p></li><li><p><span>Organize code by feature.</span></p></li><li><p><span>Keep components focused and reusable.</span></p></li><li><p><span>Keep business logic inside services.</span></p></li><li><p><span>Use Signals for synchronous state.</span></p></li><li><p><span>Use RxJS for suitable asynchronous stream operations.</span></p></li><li><p><span>Avoid unnecessary state-management libraries.</span></p></li><li><p><span>Use TypeScript interfaces for domain models.</span></p></li><li><p><span>Follow Angular accessibility recommendations.</span></p></li><li><p><span>Write unit tests for important component and service behavior.</span></p></li></ol><h2><span>13. Related Documentation</span></h2><ul><li><p><a href="Home"><span>Home</span></a></p></li><li><p><a href="Architecture"><span>System Architecture</span></a></p></li><li><p><a href="Development-Setup"><span>Development Setup</span></a></p></li><li><p><a href="AI-Integration"><span>AI Integration</span></a></p></li><li><p><a href="Learning-Notes"><span>Learning Notes</span></a></p></li></ul><div><hr></div><p><strong><span>Project:</span></strong><span> AI Chat Assistant</span><br><strong><span>Document:</span></strong><span> Angular Architecture</span><br><strong><span>Framework:</span></strong><span> Angular 22</span><br><strong><span>Status:</span></strong><span> Architecture and implementation evolve together</span></p><!--EndFragment-->
-</body>
-</html># Angular Architecture
+# Angular Architecture
 
 ## 1. Overview
 
-The AI Chat Assistant frontend is built using Angular 22 and TypeScript.
+AI Chat Assistant is built using Angular 22 with standalone architecture.
 
-The application follows standalone Angular architecture with a feature-oriented folder structure.
+The application follows a feature-oriented structure that separates UI components, business logic, application state, and external integrations.
 
-The architecture emphasizes:
-- Component reusability.
-- Separation of concerns.
+### Architectural principles
+
+- Standalone Angular components.
+- Feature-based application organization.
 - Signals-based state management.
-- Reactive programming with RxJS.
-- Maintainable and testable services.
-- Lazy loading where appropriate.
+- RxJS for asynchronous stream composition.
+- Dependency injection for service management.
+- Separation of presentation and business logic.
+- Reusable shared components.
+- No custom backend.
 
-Angular Material is intentionally excluded. Tailwind CSS 4 is used for styling.
+## 2. Technology Stack
 
-## 2. Architectural Approach
+| Area | Technology |
+|---|---|
+| Framework | Angular 22 |
+| Language | TypeScript |
+| Component architecture | Standalone |
+| State management | Angular Signals |
+| Reactive programming | RxJS |
+| Styling | Tailwind CSS 4 |
+| Routing | Angular Router |
+| Dependency injection | Angular DI |
+| Unit testing | Vitest |
+| Angular testing utilities | TestBed |
 
-The application uses a feature-oriented architecture.
+## 3. Application Structure
+
+Recommended application structure:
 
 ```text
 src/
@@ -87,118 +63,102 @@ src/
     │   └── pipes/
     │
     ├── app.config.ts
-    └── app.routes.ts
+    ├── app.routes.ts
+    └── app.ts
 ```
 
-## 3. Core Layer
+### Core
 
-The Core layer contains application-wide functionality.
+Contains application-wide functionality.
 
-### Models
+Responsibilities:
+- Shared application services.
+- Global configuration.
+- Common models.
+- Application-level infrastructure.
 
-Contains shared interfaces and types.
+### Features
+
+Contains business functionality organized by feature.
+
+The chat feature owns:
+- Chat interface components.
+- Conversation interactions.
+- Chat-specific services.
+- Chat models.
+
+### Shared
+
+Contains reusable UI elements and utilities that are not specific to a single feature.
 
 Examples:
-- ChatMessage
-- Conversation
-- Application configuration types
+- Reusable buttons.
+- Loading indicators.
+- Shared directives.
+- Formatting pipes.
 
-### Services
+## 4. Component Architecture
 
-Contains services shared across multiple features.
+The chat interface is divided into focused standalone components.
 
-Examples:
-- Application-level configuration.
-- Shared utilities.
-- Cross-feature functionality.
+| Component | Responsibility |
+|---|---|
+| ChatSidebarComponent | Conversation navigation |
+| ChatWindowComponent | Message list and conversation display |
+| ChatMessageComponent | Individual message rendering |
+| ChatInputComponent | User message composition |
+| TypingIndicatorComponent | Assistant response loading state |
 
-### Config
+### Component communication
 
-Contains application-level configuration and constants.
+Angular Signals and component inputs/outputs are used to communicate application state and user interactions.
 
-## 4. Feature Layer
+```text
+ChatSidebarComponent
+        |
+        v
+Conversation State
+        |
+        v
+ChatWindowComponent
+        |
+        v
+ChatMessageComponent
 
-The Features layer organizes functionality by business capability.
+ChatInputComponent
+        |
+        v
+Message Submission
+        |
+        v
+Chat Service
+```
 
-### Chat Feature
+Components should focus on presentation and user interaction rather than directly managing external AI-provider operations.
 
-The Chat feature contains the primary conversational experience.
+## 5. State Management — Angular Signals
 
-#### Chat Sidebar
+Angular Signals provide reactive state management.
 
-Responsibilities:
-- Display conversations.
-- Support conversation selection.
-- Provide conversation navigation.
+They are suitable for:
+- Current conversation.
+- Message collections.
+- Loading states.
+- Error states.
+- Selected conversation.
+- UI preferences.
 
-#### Chat Window
-
-Responsibilities:
-- Display the active conversation.
-- Render the message list.
-- Maintain the conversation presentation.
-
-#### Chat Message
-
-Responsibilities:
-- Render individual user messages.
-- Render assistant responses.
-- Support different message presentation states.
-
-#### Chat Input
-
-Responsibilities:
-- Capture user prompts.
-- Handle message submission.
-- Support keyboard interactions.
-- Handle disabled and loading states.
-
-#### Typing Indicator
-
-Responsibilities:
-- Communicate assistant response activity.
-- Display the loading or generation state.
-
-## 5. Shared Layer
-
-The Shared layer contains reusable UI and utility building blocks.
-
-It includes:
-- Reusable components.
-- Custom directives.
-- Custom pipes.
-
-Shared functionality should not depend on individual feature implementations.
-
-## 6. Standalone Components
-
-The application uses Angular standalone architecture.
-
-Standalone components manage their own dependencies through component imports.
-
-Benefits:
-- No requirement for NgModules.
-- Explicit dependency declarations.
-- Better feature isolation.
-- Simplified lazy loading.
-- Easier component testing.
-
-## 7. State Management – Angular Signals
-
-Angular Signals are the primary approach for synchronous application state.
-
-Common reactive primitives:
+### Signal types
 
 | API | Purpose |
 |---|---|
-| signal() | Create writable reactive state |
-| computed() | Derive state from other signals |
-| effect() | Synchronize reactive side effects |
-| input() | Declare signal-based component inputs |
-| output() | Declare component outputs |
-| model() | Create a writable model input |
+| `signal()` | Writable reactive state |
+| `computed()` | Derived reactive state |
+| `effect()` | Synchronize reactive state with side effects |
+| `input()` | Signal-based component inputs |
+| `output()` | Component event communication |
 
-Example:
+### Example
 
 ```typescript
 import { computed, signal } from '@angular/core';
@@ -206,119 +166,201 @@ import { computed, signal } from '@angular/core';
 export class ChatStateService {
   readonly messages = signal<ChatMessage[]>([]);
 
+  readonly isLoading = signal(false);
+
   readonly messageCount = computed(
     () => this.messages().length
   );
 
   addMessage(message: ChatMessage): void {
-    this.messages.update(current => [
-      ...current,
+    this.messages.update(messages => [
+      ...messages,
       message
     ]);
   }
 }
 ```
 
-Signals help keep application state reactive and predictable.
+### Guidelines
 
-## 8. Reactive Programming – RxJS
+- Prefer readonly signal exposure when consumers should not modify state.
+- Use `computed()` for derived state.
+- Keep state updates predictable.
+- Avoid unnecessary duplication of derived values.
+- Use effects only when synchronization or side effects are necessary.
 
-RxJS is used where asynchronous event composition and stream processing are beneficial.
+## 6. RxJS Integration
 
-Typical use cases:
+RxJS complements Signals for asynchronous operations and stream processing.
+
+Potential use cases:
 - Streaming AI responses.
-- Asynchronous operations.
 - Cancellation.
-- Event composition.
-- Debouncing user input where appropriate.
+- Debouncing user input.
+- Combining asynchronous operations.
+- Handling event streams.
 
-Useful operators include:
+### Signals and RxJS
 
-| Operator | Purpose |
+| Signals | RxJS |
 |---|---|
-| switchMap | Switch to a new observable |
-| mergeMap | Process concurrent inner observables |
-| concatMap | Process operations sequentially |
-| catchError | Handle observable errors |
-| debounceTime | Delay emissions until input settles |
-| takeUntil | Stop subscriptions based on another observable |
+| Synchronous reactive state | Asynchronous stream composition |
+| Current application values | Sequences of events or values |
+| Computed state | Stream transformations |
+| UI state | Streaming and cancellation workflows |
 
-Signals and RxJS complement each other rather than replacing one another.
+Use `toSignal()` when an Observable needs to be consumed as reactive state.
 
-## 9. Dependency Injection and Services
+Use `toObservable()` when a Signal needs to participate in an RxJS workflow.
 
-Services encapsulate reusable business logic and external integrations.
+Avoid introducing RxJS complexity when a Signal is sufficient.
+
+## 7. Service Architecture
+
+Services encapsulate application logic and external integrations.
+
+Recommended responsibilities:
+
+| Service | Responsibility |
+|---|---|
+| ChatStateService | Chat application state |
+| ChatService | Message and conversation operations |
+| AIService | Gemini communication through Firebase AI Logic |
+| ConversationService | Conversation persistence |
+| StorageService | IndexedDB operations |
+
+Services should have clearly defined responsibilities and should not duplicate component presentation logic.
+
+## 8. Dependency Injection
+
+Angular dependency injection manages service instances and dependencies.
+
+Example:
+
+```typescript
+import { Injectable, signal } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ChatStateService {
+  readonly isLoading = signal(false);
+}
+```
+
+Use `inject()` for dependency injection where appropriate.
+
+## 9. Routing
+
+Angular Router manages application navigation.
+
+Potential routes:
+
+| Route | Purpose |
+|---|---|
+| `/` | Main chat application |
+| `/chat/:id` | Specific conversation |
+
+Use lazy loading for feature routes when application complexity justifies it.
+
+## 10. Application Configuration
+
+`app.config.ts` contains application-level providers and configuration.
 
 Responsibilities include:
-- Conversation management.
-- Chat state management.
-- AI-provider communication.
-- Browser persistence.
-- Application configuration.
+- Router providers.
+- Firebase initialization where applicable.
+- Application-wide dependency providers.
+- Other required Angular providers.
 
-Components should focus primarily on presentation and user interaction.
+Keep environment-specific configuration separate from application business logic.
 
-AI-provider access should remain behind a dedicated Angular service rather than being implemented directly inside UI components.
+## 11. AI Integration Flow
 
-## 10. Routing
-
-The application uses Angular Router.
-
-Routing responsibilities:
-- Application navigation.
-- Feature-level route organization.
-- Lazy loading where beneficial.
-- Route-level configuration.
-
-Route definitions are maintained in:
+The Angular application communicates with Gemini through Firebase AI Logic.
 
 ```text
-app.routes.ts
+ChatInputComponent
+        |
+        v
+ChatService
+        |
+        v
+AIService
+        |
+        v
+Firebase AI Logic
+        |
+        v
+Google Gemini
+        |
+        v
+Streaming Response
+        |
+        v
+Chat State Service
+        |
+        v
+ChatWindowComponent
 ```
 
-Application-wide providers and configuration are maintained in:
+The AI integration is isolated behind a service so that UI components remain independent of provider-specific SDK details.
+
+## 12. Persistence Architecture
+
+IndexedDB is planned for browser-based conversation persistence.
 
 ```text
-app.config.ts
+Angular Components
+        |
+        v
+ConversationService
+        |
+        v
+StorageService
+        |
+        v
+IndexedDB
 ```
 
-## 11. Component Communication
+Persistence responsibilities:
+- Save conversations.
+- Restore conversation history.
+- Update conversation metadata.
+- Delete conversations.
 
-Component communication should use Angular's modern input/output APIs where appropriate.
+Browser storage does not provide automatic cross-device synchronization.
 
-| Mechanism | Use case |
-|---|---|
-| input() | Parent-to-child data |
-| output() | Child-to-parent events |
-| model() | Two-way component state |
-| Signals service | Shared reactive state |
+## 13. Testing Strategy
 
-Prefer explicit component contracts over unnecessary shared state.
+The Angular architecture supports three testing levels.
 
-## 12. Development Conventions
+| Level | Tool | Scope |
+|---|---|---|
+| Unit | Vitest | Individual components and services |
+| Integration | Vitest + TestBed | Interactions between Angular components and services |
+| E2E | Playwright | Complete browser workflows |
 
-1. Use standalone components.
-2. Organize code by feature.
-3. Keep components focused and reusable.
-4. Keep business logic inside services.
-5. Use Signals for synchronous state.
-6. Use RxJS for suitable asynchronous stream operations.
-7. Avoid unnecessary state-management libraries.
-8. Use TypeScript interfaces for domain models.
-9. Follow Angular accessibility recommendations.
-10. Write unit tests for important component and service behavior.
+Mock external AI integrations in routine automated tests.
 
-## 13. Related Documentation
+## 14. Architecture Guidelines
 
-- [[Home](https://github.com/sigmakumarwadbude/ai-chat-assistant/wiki/Home)](Home)
-- [[System Architecture](https://github.com/sigmakumarwadbude/ai-chat-assistant/wiki/Architecture)](Architecture)
-- [[Development Setup](https://github.com/sigmakumarwadbude/ai-chat-assistant/wiki/Development-Setup)](Development-Setup)
-- [[AI Integration](https://github.com/sigmakumarwadbude/ai-chat-assistant/wiki/AI-Integration)](AI-Integration)
-- [[Learning Notes](https://github.com/sigmakumarwadbude/ai-chat-assistant/wiki/Learning-Notes)](Learning-Notes)
+- Keep components focused and reusable.
+- Keep business logic in services.
+- Use Signals for appropriate application state.
+- Use RxJS for asynchronous stream processing.
+- Avoid direct SDK calls from presentation components.
+- Keep persistence behind service abstractions.
+- Use standalone components.
+- Prefer explicit component communication.
+- Keep external integrations isolated.
+- Write tests alongside implementation.
 
----
+## 15. Related Documentation
 
-**Project:** AI Chat Assistant  
-**Document:** Angular Architecture  
-**Framework:** Angular 22  
-**Status:** Architecture and implementation evolve together
+- [Architecture](Architecture)
+- [AI Integration](AI-Integration)
+- [Testing Strategy](Testing-Strategy)
+- [Code Quality](Code-Quality)
+- [Architecture Decisions](Architecture-Decisions)
+- [Development Setup](Development-Setup)
