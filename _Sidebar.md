@@ -1,22 +1,27 @@
-## AI Chat Assistant
+# AI Chat Assistant
 
 - [Home](Home)
 - [Architecture](Architecture)
 - [Development Setup](Development-Setup)
 
-### Engineering
+## Engineering
 
 - [Angular Architecture](Angular-Architecture)
 - [AI Integration](AI-Integration)
+- [Testing Strategy](Testing-Strategy)
+- [Code Quality](Code-Quality)
+- [Git Workflow](Git-Workflow)
 
-### DevOps
+## DevOps
 
 - [Docker](Docker)
 - [GitHub Actions](GitHub-Actions)
-- [AWS Deployment](AWS-Deployment)
 
-### Knowledge Base
+## Knowledge Base
 
 - [Learning Notes](Learning-Notes)
 - [Troubleshooting](Troubleshooting)
+
+## Architecture
+
 - [Architecture Decisions](Architecture-Decisions)

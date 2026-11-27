@@ -2,94 +2,124 @@
 
 ## Overview
 
-GitHub Actions automates the continuous integration (CI) process for the AI Chat Assistant project.
+GitHub Actions automates code quality validation and application builds for the AI Chat Assistant.
 
-The current workflow validates changes by installing dependencies, building the Angular application, and building the Docker image.
+The project uses separate workflows for:
 
-**Workflow file:** `.github/workflows/ci.yml`
+1. **Continuous Integration (CI):** Validates code changes and pull requests.
+2. **Deployment (CD):** Deploys the application to hosting environments.
 
-## 1. Workflow Triggers
+### Workflow files
 
-The workflow runs automatically on:
+| Workflow | File | Responsibility |
+|---|---|---|
+| CI | `.github/workflows/ci.yml` | Formatting, linting, tests and production build |
+| Deployment | `.github/workflows/deploy.yml` | Application deployment |
+
+## 1. Git Workflow Triggers
+
+The CI workflow executes automatically on:
 
 | Event | Branch |
 |---|---|
 | Push | `main` |
+| Push | `develop` |
 | Pull request | `main` |
+| Pull request | `develop` |
+| Manual execution | `workflow_dispatch` |
 
-This ensures that changes pushed directly to `main` and pull requests targeting `main` are validated.
+Feature branches are validated when a pull request targets `main` or `develop`.
 
-## 2. Current CI Pipeline
+## 2. CI Pipeline
 
-The workflow is named **AI Chat Assistant CI** and contains one job:
+The CI workflow validates the Angular application through the following stages:
 
-- Job name: `build`
-- Display name: `Build and Verify`
-- Runner: `ubuntu-latest`
+### 2.1 Checkout repository
 
-### Pipeline execution
+Uses `actions/checkout` to retrieve the repository source code.
 
-1. **Checkout repository**
+### 2.2 Setup Node.js
 
-   Uses `actions/checkout@v5` to check out the repository.
+Uses `actions/setup-node` with Node.js 22 and npm dependency caching.
 
-2. **Setup Node.js**
+### 2.3 Install dependencies
 
-   Uses `actions/setup-node@v5` with Node.js 22 and npm dependency caching.
+```bash
+npm ci
+```
 
-3. **Install dependencies**
+Installs dependencies using `package-lock.json` for reproducible builds.
 
-   ```bash
-   npm ci
-   ```
+### 2.4 Check code formatting
 
-   Installs dependencies using the lockfile for reproducible builds.
+```bash
+npm run format:check
+```
 
-4. **Build Angular application**
+Uses Prettier to verify consistent formatting.
 
-   ```bash
-   npm run build
-   ```
+This command checks formatting without modifying source files.
 
-   Executes the Angular production build.
+### 2.5 Run ESLint
 
-5. **Build Docker image**
+```bash
+npm run lint
+```
 
-   ```bash
-   docker build -t ai-chat-assistant:ci .
-   ```
+Uses Angular ESLint to identify code-quality issues and potential problems.
 
-   Verifies that the Docker image can be built successfully.
+### 2.6 Run unit tests
 
-## 3. Workflow Configuration
+```bash
+npm test -- --watch=false
+```
 
-The current implementation:
+Executes Angular tests using Vitest and Angular TestBed.
+
+Tests should be deterministic and should not consume live Gemini API quota.
+
+### 2.7 Build Angular application
+
+```bash
+npm run build
+```
+
+Generates the production Angular application and verifies successful compilation.
+
+## 3. Current CI Configuration
+
+**Workflow file:** `.github/workflows/ci.yml`
 
 ```yaml
-name: AI Chat Assistant CI
+name: CI
 
 on:
   push:
     branches:
       - main
+      - develop
+
   pull_request:
     branches:
       - main
+      - develop
+
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build and Verify
+    name: Format, Lint, Test & Build
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
@@ -97,156 +127,121 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Angular application
-        run: npm run build
+      - name: Check code formatting
+        run: npm run format:check
 
-      - name: Build Docker image
-        run: docker build -t ai-chat-assistant:ci .
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test -- --watch=false
+
+      - name: Build application
+        run: npm run build
 ```
 
-## 4. Viewing Workflow Results
-
-1. Open the GitHub repository.
-2. Navigate to the **Actions** tab.
-3. Select **AI Chat Assistant CI**.
-4. Open a workflow run.
-5. Inspect the `Build and Verify` job and individual steps.
-
-A successful run confirms that dependency installation, the Angular build, and Docker image creation completed successfully.
-
-## 5. Continuous Integration vs. Continuous Deployment
-
-These are separate responsibilities:
-
-| CI | CD |
-|---|---|
-| Validates code changes | Publishes the application |
-| Installs dependencies | Uploads production artifacts |
-| Builds Angular application | Deploys to hosting infrastructure |
-| Builds Docker image | Configures hosting and delivery |
-
-The current `ci.yml` implements CI. It does not deploy the application.
-
-## 6. Planned CI Improvements
-
-The following capabilities are potential future enhancements and are not part of the current workflow:
-
-- ESLint checks.
-- Angular unit tests.
-- End-to-end testing.
-- Code coverage reporting.
-- Dependency and security scanning.
-- Build artifact retention.
-
-Add these incrementally as the project develops.
-
-## 7. Deployment Strategy
-
-The planned production deployment architecture is:
-
-- **Amazon S3:** Hosts the built Angular application.
-- **Amazon CloudFront:** Provides CDN delivery and HTTPS.
-- **GitHub Actions:** Automates the deployment pipeline.
-- **AWS IAM OIDC:** Enables GitHub Actions to authenticate with AWS without storing long-lived AWS access keys.
-
-GitHub Pages has also been explored as a deployment experiment. It is separate from the planned AWS production architecture.
-
-## 8. Important Considerations
-
-- Keep the CI workflow independent of deployment credentials.
-- Use `npm ci` to ensure consistent dependency installation.
-- Keep Node.js versions consistent across local development, Docker builds, and CI where practical.
-- Require successful CI checks before merging pull requests into `main` through GitHub branch protection or repository rulesets.
-- Add tests and security checks as their implementation becomes available.
-
-## 9. GitHub Pages Deployment
-
-The project currently includes a GitHub Pages deployment workflow for publishing the Angular application.
-
-**Workflow file:** `.github/workflows/deploy.yml`
-
-### Deployment triggers
-
-The workflow runs when:
-
-- Code is pushed to the `main` branch.
-- A user manually triggers the workflow using `workflow_dispatch`.
-
-### Deployment pipeline
-
-The deployment workflow contains two jobs.
-
-**Job 1: Build**
-
-1. Check out the repository using `actions/checkout@v6`.
-2. Set up Node.js 22 using `actions/setup-node@v5`.
-3. Install dependencies using `npm ci`.
-4. Build the Angular application with the GitHub Pages base path:
-
-   ```bash
-   npm run build -- --base-href /ai-chat-assistant/
-   ```
-
-5. Configure GitHub Pages using `actions/configure-pages@v5`.
-6. Upload the generated application artifact using `actions/upload-pages-artifact@v4`.
-
-   Artifact directory:
-
-   ```text
-   dist/ai-chat-assistant/browser
-   ```
-
-**Job 2: Deploy**
-
-1. Wait for the build job to complete successfully.
-2. Deploy the uploaded artifact using `actions/deploy-pages@v4`.
-3. Publish the deployment URL in the `github-pages` environment.
-
-### GitHub repository configuration
-
-Verify the following setting:
-
-1. Open repository **Settings**.
-2. Navigate to **Pages**.
-3. Under **Build and deployment**, select **GitHub Actions** as the source.
-
-### Application URL
-
-The expected project URL is:
+## 4. CI Execution Flow
 
 ```text
-https://sigmakumarwadbude.github.io/ai-chat-assistant/
+GitHub Repository
+       |
+       v
+Push / Pull Request
+       |
+       v
+GitHub Actions
+       |
+       v
+Checkout Repository
+       |
+       v
+Setup Node.js 22
+       |
+       v
+Install Dependencies
+       |
+       v
+Prettier Check
+       |
+       v
+ESLint
+       |
+       v
+Unit Tests
+       |
+       v
+Angular Production Build
+       |
+       v
+CI Result
 ```
 
-The URL is based on the GitHub account and repository name. Confirm publication in the Actions run and GitHub Pages settings before treating it as live.
+Each validation step must succeed for the job to pass.
 
-### Important: Angular base href
+## 5. Local Validation
 
-GitHub Pages hosts this project under a repository-specific path rather than the domain root.
+Before pushing changes, developers should execute:
 
-The `--base-href /ai-chat-assistant/` option ensures that Angular loads application assets from the correct path.
+```bash
+npm ci
+npm run format:check
+npm run lint
+npm test -- --watch=false
+npm run build
+```
 
-If this base path is incorrect, the deployed application may return a 404 or fail to load its JavaScript and CSS assets.
+To automatically fix formatting issues:
 
-### Troubleshooting
+```bash
+npm run format
+```
 
-| Symptom | What to check |
+## 6. Pull Request Workflow
+
+The project follows a feature-branch development strategy.
+
+```text
+main
+  |
+  +--- develop
+         |
+         +--- feature/new-feature
+         |
+         +--- feature/ci-workflow
+```
+
+Pull request process:
+
+1. Create a feature branch from `develop`.
+2. Implement the required changes.
+3. Run local quality checks.
+4. Commit and push the feature branch.
+5. Open a pull request targeting `develop`.
+6. GitHub Actions automatically runs CI.
+7. Resolve any failed checks.
+8. Merge after successful validation and review.
+
+## 7. Future Enhancements
+
+The following improvements are planned:
+
+- Add comprehensive component integration tests.
+- Add Playwright end-to-end testing.
+- Add dependency vulnerability scanning.
+- Add build artifact retention where useful.
+- Integrate AWS deployment through a separate workflow.
+- Configure GitHub Actions OIDC for AWS authentication.
+
+## 8. Important Decisions
+
+| Decision | Implementation |
 |---|---|
-| Workflow does not start | Confirm the push targets `main` or use manual workflow dispatch |
-| 404 page | Verify Pages source is set to GitHub Actions and deployment completed |
-| Blank application | Check the Angular base href and browser console |
-| Missing JS/CSS files | Verify the artifact directory and base href |
-| Deployment job fails | Inspect Pages permissions, environment, and workflow logs |
-
-### Relationship with AWS deployment
-
-GitHub Pages is currently used as a deployment path for validating the frontend publishing process.
-
-The planned production architecture remains Amazon S3 + CloudFront, with GitHub Actions and AWS IAM OIDC handling automated deployment.
-
-## References
-
-- [GitHub Actions Documentation](https://docs.github.com/en/actions)
-- [GitHub Actions Workflow Syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
-- [actions/checkout](https://github.com/actions/checkout)
-- [actions/setup-node](https://github.com/actions/setup-node)
+| CI platform | GitHub Actions |
+| Runtime | Node.js 22 |
+| Dependency installation | npm ci |
+| Formatting | Prettier |
+| Linting | Angular ESLint |
+| Unit testing | Vitest + Angular TestBed |
+| Build | Angular CLI |
+| CI deployment | Not included |
+| Production hosting | AWS S3 + CloudFront (planned) |

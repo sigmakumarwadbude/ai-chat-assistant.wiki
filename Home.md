@@ -1,18 +1,37 @@
 # AI Chat Assistant
 
-A production-oriented, frontend-only conversational AI application built with Angular 22, TypeScript, Tailwind CSS 4, and Google Gemini.
+A production-oriented, frontend-only conversational AI application built with **Angular 22, TypeScript, Tailwind CSS 4, and Google Gemini**.
+
+The project demonstrates modern frontend engineering practices, AI integration, automated testing, containerization, and cloud deployment.
 
 ## Project Overview
 
-The AI Chat Assistant aims to provide a modern conversational experience with streaming AI responses, conversation management, and persistent chat history.
+The AI Chat Assistant aims to provide a modern conversational experience with:
 
-The project focuses on modern frontend engineering practices, cloud-based AI integration, automated testing, and production deployment.
+- Streaming AI responses.
+- Multi-turn conversational context.
+- Conversation management.
+- Browser-based conversation persistence.
+- Responsive chat interface.
+- Secure managed AI integration.
+- Automated quality checks and CI/CD.
+
+### Project Objectives
+
+1. Build a modern Angular application using standalone architecture.
+2. Integrate Google Gemini through Firebase AI Logic.
+3. Implement Signals-based application state.
+4. Develop a responsive conversational interface.
+5. Implement browser-based persistence using IndexedDB.
+6. Establish automated testing and code quality standards.
+7. Automate CI using GitHub Actions.
+8. Deploy the production application using AWS S3 and CloudFront.
 
 ## Technology Stack
 
 | Category | Technology |
 |---|---|
-| Frontend | Angular 22 |
+| Frontend Framework | Angular 22 |
 | Language | TypeScript |
 | Styling | Tailwind CSS 4 |
 | State Management | Angular Signals |
@@ -20,87 +39,107 @@ The project focuses on modern frontend engineering practices, cloud-based AI int
 | AI Model | Google Gemini |
 | AI Integration | Firebase AI Logic |
 | Application Protection | Firebase App Check |
-| Browser Storage | IndexedDB |
-| Testing | Angular Testing, Jasmine, Playwright |
-| Containerization | Docker, Docker Compose |
+| Browser Persistence | IndexedDB |
+| Unit Testing | Vitest |
+| Angular Testing | Angular TestBed |
+| Integration Testing | Vitest + TestBed |
+| E2E Testing | Playwright |
+| Code Quality | ESLint / Angular ESLint |
+| Code Formatting | Prettier |
+| Containerization | Docker / Docker Compose |
+| Production Web Server | Nginx |
 | CI/CD | GitHub Actions |
 | Cloud Hosting | AWS S3 + CloudFront |
 
-## Architecture Principles
+**UI decision:** Angular Material is intentionally excluded. Tailwind CSS 4 is the primary styling system.
 
-- Standalone Angular architecture.
-- Signals-based state management.
-- Component-driven UI development.
-- Separation of presentation and business logic.
-- Managed AI integration without a custom backend.
-- Secure browser-to-AI communication using Firebase AI Logic and App Check.
-- Automated build and deployment pipelines.
-- Responsive and accessible user experience.
-
-## Project Architecture
+## Architecture Overview
 
 ```text
-                 Browser
-                    |
-                    v
-             Angular 22 App
-                    |
-          +---------+---------+
-          |         |         |
-       Chat UI   Signals   IndexedDB
-          |
-          v
-     Firebase AI Logic
-          |
-          v
-       Gemini AI
+User
+ |
+ v
+Angular 22 Application
+ |
+ |-- Chat Interface
+ |-- Conversation Management
+ |-- Signals-based State
+ |-- Persistence Services
+ |
+ v
+Firebase AI Logic
+ |
+ v
+Google Gemini
 
+GitHub Repository
+ |
+ v
+GitHub Actions
+ |
+ |-- Prettier
+ |-- ESLint
+ |-- Unit / Integration Tests
+ |-- Production Build
+ |
+ v
+Validated Application
 
-       GitHub Repository
-              |
-              v
-        GitHub Actions
-              |
-              v
-          AWS S3
-              |
-              v
-         CloudFront
-              |
-              v
-            Users
+Production Deployment (planned)
+ |
+ v
+AWS S3 + CloudFront
 ```
+
+**Backend architecture:** No custom Node.js, Express, or NestJS backend is planned. Firebase AI Logic provides managed browser-to-Gemini integration.
+
+## Project Development Phases
+
+| Phase | Description |
+|---|---|
+| Phase 1 | Repository and development foundation |
+| Phase 2 | Chat UI and frontend architecture |
+| Phase 3 | Gemini integration |
+| Phase 4 | Conversation management and advanced UX |
+| Phase 5 | Testing, accessibility, and quality |
+| Phase 6 | GitHub Actions CI |
+| Phase 7 | AWS production deployment |
+
+Refer to the project's `learning_plan.md` and `progress.md` for detailed tasks and implementation progress.
 
 ## Documentation
 
-### Architecture
-- [System Architecture](Architecture)
+### Engineering
+
 - [Angular Architecture](Angular-Architecture)
+- [AI Integration](AI-Integration)
+- [Testing Strategy](Testing-Strategy)
+- [Code Quality](Code-Quality)
+- [Architecture Decisions](Architecture-Decisions)
 
 ### Development
+
 - [Development Setup](Development-Setup)
-- [AI Integration](AI-Integration)
+- [Docker](Docker)
+- [Git Workflow](Git-Workflow)
 
 ### DevOps
-- [Docker](Docker)
+
 - [GitHub Actions](GitHub-Actions)
 - [AWS Deployment](AWS-Deployment)
 
 ### Knowledge Base
-- [Learning Notes](Learning-Notes)
+
 - [Troubleshooting](Troubleshooting)
-- [Architecture Decisions](Architecture-Decisions)
+- [Learning Notes](Learning-Notes)
 
-## Development Philosophy
+## Project Principles
 
-This project follows an iterative development approach.
-
-Implementation, experimentation, learning, testing, and architectural improvements can happen continuously. The development roadmap serves as a guide rather than a rigid sequence.
-
-Technical decisions and lessons learned are documented throughout the development lifecycle.
-
----
-
-**Project:** AI Chat Assistant  
-**Repository:** [GitHub](https://github.com/sigmakumarwadbude/ai-chat-assistant)  
-**Documentation:** GitHub Wiki
+- Frontend-first architecture.
+- No custom backend.
+- Separation of UI, business logic, and AI integration.
+- Signals for application state management.
+- Automated testing and quality validation.
+- Secure handling of AI integration.
+- Incremental development through feature branches.
+- Documentation alongside implementation.
